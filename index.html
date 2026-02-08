@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Traffic Signal Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo">
+                <span class="icon">🚦</span>
+                <h1>AI Traffic Signal Management System</h1>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="nav-btn" data-tab="stats">Statistics</button>
+                <button class="nav-btn" data-tab="about">About</button>
+            </nav>
+        </header>
+
+        <!-- Dashboard View -->
+        <main id="dashboard" class="view active">
+            <div class="dashboard-grid">
+                
+                <!-- Left Panel: Intersection Simulation -->
+                <section class="intersection-panel card">
+                    <div class="panel-header">
+                        <h2>Live Traffic Simulation</h2>
+                        <div class="live-indicator">
+                            <span class="pulse"></span> Live AI Control
+                        </div>
+                    </div>
+                    
+                    <div class="intersection-container">
+                        <!-- North Road -->
+                        <div class="road north">
+                            <div class="traffic-light" id="light-north">
+                                <div class="light red active"></div>
+                                <div class="light yellow"></div>
+                                <div class="light green"></div>
+                            </div>
+                            <div class="vehicle-count-display">
+                                <span class="label">North</span>
+                                <span class="count" id="count-north">0</span>
+                                <span class="density-badge low" id="density-north">Low</span>
+                            </div>
+                            <div class="road-surface"></div>
+                        </div>
+
+                        <!-- West Road -->
+                        <div class="road west">
+                            <div class="vehicle-count-display">
+                                <span class="label">West</span>
+                                <span class="count" id="count-west">0</span>
+                                <span class="density-badge low" id="density-west">Low</span>
+                            </div>
+                            <div class="traffic-light" id="light-west">
+                                <div class="light red active"></div>
+                                <div class="light yellow"></div>
+                                <div class="light green"></div>
+                            </div>
+                            <div class="road-surface"></div>
+                        </div>
+
+                        <!-- Center Intersection -->
+                        <div class="intersection-center">
+                            <div class="marking"></div>
+                        </div>
+
+                        <!-- East Road -->
+                        <div class="road east">
+                            <div class="traffic-light" id="light-east">
+                                <div class="light red active"></div>
+                                <div class="light yellow"></div>
+                                <div class="light green"></div>
+                            </div>
+                            <div class="road-surface"></div>
+                            <div class="vehicle-count-display">
+                                <span class="label">East</span>
+                                <span class="count" id="count-east">0</span>
+                                <span class="density-badge low" id="density-east">Low</span>
+                            </div>
+                        </div>
+
+                        <!-- South Road -->
+                        <div class="road south">
+                            <div class="road-surface"></div>
+                            <div class="vehicle-count-display">
+                                <span class="label">South</span>
+                                <span class="count" id="count-south">0</span>
+                                <span class="density-badge low" id="density-south">Low</span>
+                            </div>
+                            <div class="traffic-light" id="light-south">
+                                <div class="light red active"></div>
+                                <div class="light yellow"></div>
+                                <div class="light green"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Panel: Controls & Status -->
+                <aside class="sidebar">
+                    <!-- Status Card -->
+                    <div class="card status-card">
+                        <h3>Current Status</h3>
+                        <div class="status-item">
+                            <span class="label">Active Green Light</span>
+                            <span class="value highlight" id="active-lane">None</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Next Switch In</span>
+                            <span class="value timer" id="timer-display">00s</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">System Mode</span>
+                            <span class="value mode-badge">AI Optimized</span>
+                        </div>
+                    </div>
+
+                    <!-- Controls Card -->
+                    <div class="card controls-card">
+                        <h3>System Controls</h3>
+                        <div class="control-actions">
+                            <button id="btn-start" class="btn btn-primary">Start Simulation</button>
+                            <button id="btn-stop" class="btn btn-danger" disabled>Stop</button>
+                            <button id="btn-reset" class="btn btn-secondary">Reset</button>
+                        </div>
+                        
+                        <div class="manual-controls">
+                            <h4>Manual Traffic Injection</h4>
+                            <div class="injection-grid">
+                                <button class="btn-xs" onclick="addTraffic('north')">+ North</button>
+                                <button class="btn-xs" onclick="addTraffic('south')">+ South</button>
+                                <button class="btn-xs" onclick="addTraffic('east')">+ East</button>
+                                <button class="btn-xs" onclick="addTraffic('west')">+ West</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini Stats -->
+                    <div class="card mini-stats-card">
+                        <h3>Quick Stats</h3>
+                        <div class="stat-row">
+                            <span>Total Vehicles</span>
+                            <span id="total-vehicles">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Avg Wait Time</span>
+                            <span id="avg-wait-time">0s</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- Statistics View (Hidden by default) -->
+        <main id="stats" class="view hidden">
+            <div class="stats-container">
+                <h2>System Analytics</h2>
+                <div class="stats-grid">
+                    <div class="card stat-box">
+                        <h3>Simulation Time</h3>
+                        <p class="big-number" id="sim-time">00:00</p>
+                    </div>
+                    <div class="card stat-box">
+                        <h3>Flow Efficiency</h3>
+                        <p class="big-number" id="efficiency-display">100%</p>
+                        <small>Cleared / Total Generated</small>
+                    </div>
+                    <div class="card stat-box">
+                        <h3>Total Passed</h3>
+                        <p class="big-number" id="total-passed">0</p>
+                    </div>
+                     <div class="card stat-box">
+                        <h3>Avg Wait Time</h3>
+                        <p class="big-number" id="detailed-avg-wait">0s</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- About View -->
+        <main id="about" class="view hidden">
+            <div class="about-container card">
+                <h2>About Project</h2>
+                <p>This is a frontend simulation of an <strong>AI-Based Traffic Signal Management System</strong>.</p>
+                <h3>How AI Logic Works (Simulated)</h3>
+                <ul>
+                    <li><strong>Data Collection:</strong> In a real-world scenario, cameras and inductive loops would collect vehicle density data. Here, we simulate this with random generation or manual input.</li>
+                    <li><strong>Decision Making:</strong> The system continuously evaluates the density of all four lanes.</li>
+                    <li><strong>Optimization:</strong> It dynamically assigns the "Green" signal to the lane with the highest wait load, ensuring optimal flow.</li>
+                    <li><strong>Timing:</strong> Green light duration is calculated based on vehicle count (e.g., 5s base + 1s per vehicle).</li>
+                </ul>
+            </div>
+        </main>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
